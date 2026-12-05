@@ -1,0 +1,14 @@
+{
+  "name": "qc-browser-guard",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "QuantiCloud Safe Web companion browser extension built as an automated Manifest V3 overlay on upstream uBlock Origin Lite.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node scripts/build-overlay.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

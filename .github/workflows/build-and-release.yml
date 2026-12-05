@@ -1,0 +1,56 @@
+name: Build & Release QC Browser Guard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'overlay/**'
+      - 'scripts/**'
+      - '.github/workflows/build-and-release.yml'
+  schedule:
+    # Weekly Monday 06:00 UTC rebuild to pull latest upstream filter lists
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout qc-browser-guard
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build Manifest V3 Extension Package
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build
+
+      - name: Read Version
+        id: ver
+        run: echo "version=$(cat dist/version.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Store-Ready Zip Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qc-browser-guard-${{ steps.ver.outputs.version }}
+          path: dist/qc-browser-guard-*.zip
+
+      - name: Create GitHub Release (if new upstream version)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ steps.ver.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists — skipping duplicate release."
+          else
+            gh release create "$TAG" dist/qc-browser-guard-*.zip \
+              --title "QC Browser Guard $TAG" \
+              --notes "Automated Manifest V3 build combining upstream uBlock Origin Lite ($TAG) with QuantiCloud Browser Guard overlay and local QC Home Shield companion bridge."
+          fi

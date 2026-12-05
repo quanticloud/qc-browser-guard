@@ -1,0 +1,64 @@
+/* QuantiCloud Browser Guard — Dark Theme & Companion Status Strip */
+:root {
+  --qc-bg: #171717;
+  --qc-card: #222222;
+  --qc-border: #363636;
+  --qc-accent: #ED6915;
+  --qc-green: #10B981;
+  --qc-text: #F5F5F5;
+  --qc-muted: #A3A3A3;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--qc-bg) !important;
+    color: var(--qc-text) !important;
+  }
+}
+
+#qc-companion-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 0 8px 0;
+  background: var(--qc-card);
+  border-bottom: 1px solid var(--qc-border);
+  border-top: 2px solid var(--qc-accent);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--qc-text);
+}
+
+#qc-companion-bar .qc-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+#qc-companion-bar .qc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--qc-muted);
+  flex-shrink: 0;
+}
+
+#qc-companion-bar.qc-live .qc-dot {
+  background: var(--qc-green);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+}
+
+#qc-companion-bar .qc-meta {
+  font-size: 11px;
+  color: var(--qc-muted);
+  white-space: nowrap;
+}
+
+#qc-companion-bar.qc-live .qc-meta {
+  color: var(--qc-green);
+  font-weight: 600;
+}
